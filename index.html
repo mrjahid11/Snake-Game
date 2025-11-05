@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div class="game-stats">
+                <h3>🏆 Game Statistics</h3>
+                <div class="stat-item">
+                    <span class="stat-label">🐍 Snake Length:</span>
+                    <span id="snakeLength" class="stat-value">3</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">🍎 Food Eaten:</span>
+                    <span id="foodEaten" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">⚡ Current Speed:</span>
+                    <span id="currentSpeed" class="stat-value">Slow</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">⏱️ Game Time:</span>
+                    <span id="gameTime" class="stat-value">0:00</span>
+                </div>
+            </div>
+            
+            <div class="tips-section">
+                <h3>💡 Pro Tips</h3>
+                <div class="tip-list">
+                    <div class="tip-item">
+                        <span class="tip-icon">🎯</span>
+                        <span>Plan your route ahead to avoid trapping yourself</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon">🔄</span>
+                        <span>Use the edges to make tight turns safely</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon">⭐</span>
+                        <span>Save shield power-ups for risky situations</span>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon">🎮</span>
+                        <span>Press P or Space to pause anytime</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Center - Game -->
+        <div class="game-center">
+            <div class="game-header">
+                <h1>🐍 Snake Game</h1>
+                <div class="score-board">
+                    <div class="score-item">
+                        <span class="label">Score:</span>
+                        <span id="score" class="value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">High Score:</span>
+                        <span id="highScore" class="value">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="label">Level:</span>
+                        <span id="difficulty" class="value">Easy</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button id="pauseBtn" class="pause-btn hidden">
+                <span class="pause-icon">⏸️</span>
+                <span class="pause-text">Pause</span>
+            </button>
+            
+            <div class="game-wrapper">
+                <canvas id="gameCanvas"></canvas>
+                
+                <div id="gameOver" class="game-over hidden">
+                    <h2>Game Over!</h2>
+                    <p>Your Score: <span id="finalScore">0</span></p>
+                    <button id="restartBtn" class="btn">Play Again</button>
+                </div>
+                
+                <div id="startScreen" class="start-screen">
+                    <h2>Welcome to Snake Game!</h2>
+                    <p>Use arrow keys or WASD to control the snake</p>
+                    
+                    <div class="difficulty-selector">
+                        <h3>Select Difficulty</h3>
+                        <div class="difficulty-buttons">
+                            <button class="difficulty-btn active" data-difficulty="easy">
+                                <span class="difficulty-icon">🟢</span>
+                                <span>Easy</span>
+                            </button>
+                            <button class="difficulty-btn" data-difficulty="medium">
+                                <span class="difficulty-icon">🟡</span>
+                                <span>Medium</span>
+                            </button>
+                            <button class="difficulty-btn" data-difficulty="hard">
+                                <span class="difficulty-icon">🔴</span>
+                                <span>Hard</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button id="startBtn" class="btn">Start Game</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="power-ups-info">
+                <h3>⚡ Power-Ups</h3>
+                <div class="power-up-list">
+                    <div class="power-up-item">
+                        <span class="power-icon">⚡</span>
+                        <span>Speed Boost - Move faster for 5 seconds</span>
+                    </div>
+                    <div class="power-up-item">
+                        <span class="power-icon">🛡️</span>
+                        <span>Shield - Invincibility for 3 seconds</span>
+                    </div>
+                    <div class="power-up-item">
+                        <span class="power-icon">⭐</span>
+                        <span>Double Points - 2x score for 8 seconds</span>
+                    </div>
+                    <div class="power-up-item">
+                        <span class="power-icon">🎯</span>
+                        <span>Magnet - Auto-collect nearby food</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <h3>🎮 Controls</h3>
+                <div class="control-grid">
+                    <div></div>
+                    <button class="control-btn" data-direction="up">↑</button>
+                    <div></div>
+                    <button class="control-btn" data-direction="left">←</button>
+                    <button class="control-btn" data-direction="down">↓</button>
+                    <button class="control-btn" data-direction="right">→</button>
+                </div>
+                <p class="control-hint">Arrow Keys / WASD / Touch</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
